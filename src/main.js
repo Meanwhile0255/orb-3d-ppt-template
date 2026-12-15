@@ -17,6 +17,12 @@ const counterTotal = document.getElementById('counter-total');
 const progressFill = document.getElementById('progress-fill');
 const overviewModal = document.getElementById('overview-modal');
 const overviewGrid = document.getElementById('overview-grid');
+const manualModal = document.getElementById('manual-modal');
+const btnManual = document.getElementById('btn-manual');
+const btnManualTop = document.getElementById('btn-manual-top');
+const btnCloseManual = document.getElementById('btn-close-manual');
+const manualTabs = Array.from(document.querySelectorAll('.manual-tab[data-manual-tab]'));
+const manualPanes = Array.from(document.querySelectorAll('.manual-pane[data-manual-pane]'));
 const hintToast = document.getElementById('hint-toast');
 
 const btnPrev = document.getElementById('btn-prev');
@@ -330,12 +336,45 @@ function renderOverview() {
 
 function toggleOverview() {
   if (overviewModal.hidden) {
+    if (manualModal) manualModal.hidden = true;
     renderOverview();
     overviewModal.hidden = false;
   } else {
     overviewModal.hidden = true;
   }
 }
+
+function toggleManual(forceState) {
+  if (!manualModal) return;
+  const openNext = typeof forceState === 'boolean' ? forceState : manualModal.hidden;
+  if (openNext) {
+    overviewModal.hidden = true;
+    manualModal.hidden = false;
+  } else {
+    manualModal.hidden = true;
+  }
+}
+
+manualTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.manualTab;
+    manualTabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    manualPanes.forEach((p) => {
+      p.classList.toggle('active', p.dataset.manualPane === target);
+    });
+  });
+});
+
+btnManual?.addEventListener('click', () => toggleManual());
+btnManualTop?.addEventListener('click', () => toggleManual());
+btnCloseManual?.addEventListener('click', () => toggleManual(false));
+manualModal?.addEventListener('click', (e) => {
+  if (e.target === manualModal) toggleManual(false);
+});
 
 function toggleFullscreen() {
   if (!document.fullscreenElement) {
@@ -373,14 +412,27 @@ chapterPills.forEach((pill) => {
 
 // Keyboard Shortcuts
 window.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+
+  if (manualModal && !manualModal.hidden) {
+    if (e.key === 'Escape' || k === 'h' || e.key === '?') {
+      toggleManual(false);
+    }
+    return;
+  }
+
   if (!overviewModal.hidden) {
-    if (e.key === 'Escape' || e.key.toLowerCase() === 'g') {
+    if (e.key === 'Escape' || k === 'g') {
       overviewModal.hidden = true;
     }
     return;
   }
 
-  const k = e.key.toLowerCase();
+  if (k === 'h' || e.key === '?') {
+    toggleManual(true);
+    return;
+  }
+
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
     e.preventDefault();
     goToSlide(currentIndex + 1);
@@ -414,7 +466,7 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener(
   'wheel',
   (e) => {
-    if (!overviewModal.hidden) return;
+    if (!overviewModal.hidden || (manualModal && !manualModal.hidden)) return;
     const now = performance.now();
     if (now < wheelLockUntil || isTransitioning) return;
     if (Math.abs(e.deltaY) < 28) return;

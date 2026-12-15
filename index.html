@@ -30,6 +30,9 @@
         <span class="speaker-icon">🎤</span>
         <span id="speaker-text">全体成员（7人）</span>
       </div>
+      <button id="btn-manual-top" class="manual-hud-btn" title="打开交互式操作手册 (H / ?)">
+        <span>📖 操作手册</span>
+      </button>
       <div id="slide-counter" class="slide-counter">
         <span id="counter-current">01</span>
         <span class="counter-slash">/</span>
@@ -116,7 +119,135 @@
     <button id="btn-fullscreen" class="dock-btn" title="全屏演示 (F)">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
     </button>
+    <button id="btn-manual" class="dock-btn" title="操作手册与模板修改指南 (H / ?)">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </button>
   </nav>
+
+  <!-- Interactive Operation Manual Modal (H / ?) -->
+  <div id="manual-modal" class="manual-modal" hidden role="dialog" aria-modal="true" aria-labelledby="manual-heading">
+    <div class="manual-card">
+      <div class="manual-header">
+        <div>
+          <h2 id="manual-heading">📖 3D 交互演讲系统 · 操作手册</h2>
+          <p>现场答辩控制 · 3D 舞台彩蛋玩法 · 5 分钟模板替换指南（按 H / ? / ESC 随时开关）</p>
+        </div>
+        <button id="btn-close-manual" class="overview-close" aria-label="关闭操作手册">✕</button>
+      </div>
+
+      <div class="manual-tabs" role="tablist">
+        <button class="manual-tab active" data-manual-tab="controls" role="tab" aria-selected="true">🎙️ 演讲与快捷键</button>
+        <button class="manual-tab" data-manual-tab="stage" role="tab" aria-selected="false">✨ 3D 舞台与彩蛋</button>
+        <button class="manual-tab" data-manual-tab="customize" role="tab" aria-selected="false">🛠️ 5 分钟套用模板</button>
+      </div>
+
+      <div class="manual-body">
+        <!-- TAB 1: CONTROLS -->
+        <div class="manual-pane active" data-manual-pane="controls">
+          <div class="manual-grid-2">
+            <div class="manual-box">
+              <h3>⌨️ 演讲翻页与导航</h3>
+              <ul class="manual-kbd-list">
+                <li><kbd>→</kbd> <kbd>↓</kbd> <kbd>Space</kbd><span>下一页（自动触发 3D 运镜与音效）</span></li>
+                <li><kbd>←</kbd> <kbd>↑</kbd><span>上一页（平滑倒放返回）</span></li>
+                <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd><span>快速跳转至四大章节开头</span></li>
+                <li><kbd>Home</kbd> / <kbd>End</kbd><span>一键回到封面 / 直达第 19 页致谢秀</span></li>
+                <li><kbd>G</kbd><span>打开 / 关闭全片 19 页总览网格</span></li>
+                <li><kbd>F</kbd><span>进入 / 退出全屏答辩模式</span></li>
+              </ul>
+            </div>
+            <div class="manual-box">
+              <h3>🎛️ 舞台与视听控制</h3>
+              <ul class="manual-kbd-list">
+                <li><kbd>T</kbd><span>切换全员 5 种舞台动作编舞</span></li>
+                <li><kbd>M</kbd><span>展开 / 收起左下角「动作 / 8 材质实验室」</span></li>
+                <li><kbd>R</kbd><span>重播当前页 3D 镜头冲击与入场动画</span></li>
+                <li><kbd>S</kbd><span>开启 / 静音 Web Audio 合成转场音效</span></li>
+                <li><kbd>H</kbd> / <kbd>?</kbd><span>随时打开 / 关闭本操作手册</span></li>
+                <li><strong>鼠标 / 触控</strong><span>滚轮或左右滑动翻页；直接点击任意 3D 角色互动</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="manual-tip">
+            <strong>💡 现场答辩小贴士：</strong>演讲开始前建议按 <kbd>F</kbd> 进入全屏；换主讲人切章节时，稍作停顿 0.8 秒让「4 球空中击掌接力」完整播完，视觉冲击力最强！
+          </div>
+        </div>
+
+        <!-- TAB 2: 3D STAGE & EASTER EGGS -->
+        <div class="manual-pane" data-manual-pane="stage">
+          <div class="manual-grid-2">
+            <div class="manual-box">
+              <h3>🌈 8 种专属 PBR 材质 & 元素光环</h3>
+              <p class="manual-p">7 位成员 + 1 只团队吉祥物各自拥有独立物理材质、入场动画与粒子特效：</p>
+              <div class="manual-chip-wrap">
+                <span class="m-chip">☀️ 元气奶油</span>
+                <span class="m-chip">🍮 Q弹果冻</span>
+                <span class="m-chip">⚡ 霓虹电子</span>
+                <span class="m-chip">🔥 暴走火花</span>
+                <span class="m-chip">🪞 液态银铬</span>
+                <span class="m-chip">🏛️ 建筑白瓷</span>
+                <span class="m-chip">💎 极光海晶</span>
+                <span class="m-chip">🌈 幻彩星云</span>
+              </div>
+              <p class="manual-p" style="margin-top:8px;">按 <kbd>M</kbd> 打开左下角面板，可一键让当前全场角色统一体验任意材质，点「还原」即可恢复各人本命形态。</p>
+            </div>
+            <div class="manual-box">
+              <h3>🌍 6 套 3D 场景背景自动联动</h3>
+              <p class="manual-p">角色每切换一个动作 Pose（约每 3–4 秒自动演绎下一段），3D 背景与光影会自动渐隐融合到对应叙事世界：</p>
+              <div class="manual-chip-wrap">
+                <span class="m-chip">🌸 芳草花海</span>
+                <span class="m-chip">🌀 幻彩虫洞</span>
+                <span class="m-chip">🌊 蔚蓝海岸</span>
+                <span class="m-chip">🏛️ 蓝图空间</span>
+                <span class="m-chip">✨ 荣耀舞台</span>
+                <span class="m-chip">🎪 奇幻泡泡</span>
+              </div>
+            </div>
+          </div>
+          <div class="manual-grid-2" style="margin-top:12px;">
+            <div class="manual-box">
+              <h3>👥 第 16 页专属彩蛋：一键全员变身</h3>
+              <p class="manual-p">翻到第 16 页团队群像时，<strong>点击下方任意一位成员卡片</strong>，舞台上 7 只 3D 角色会同步变成 TA 的专属材质形态；再次点击同一卡片或点「还原」即可恢复 7 人各自造型。</p>
+            </div>
+            <div class="manual-box">
+              <h3>🎉 第 19 页封底秀：8 球 5 套限定变阵</h3>
+              <p class="manual-p">第 19 页致谢时，8 只角色会每 <strong>3.8 秒</strong>自动变阵一次（3D 大爱心 → 三层叠罗汉 → 搞怪倒立大头贴 → 八星摩天轮 → 超级战队 V 字阵），也可点击页面按钮随时手动切阵！</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: CUSTOMIZE GUIDE -->
+        <div class="manual-pane" data-manual-pane="customize">
+          <div class="manual-steps">
+            <div class="manual-step">
+              <div class="ms-num">01</div>
+              <div>
+                <h4>修改项目名、团队名与成员名单</h4>
+                <p>打开 <code>src/slides/slidesData.js</code> 修改顶部的 <code>DECK_CONFIG</code>（项目标题、副标题、课程/比赛标签、7 位成员姓名与分工）；再同步修改 <code>src/scene/Choreography.js</code> 顶部 <code>CAST_ROSTER</code> 的成员姓名，左上角实时搭档徽标会自动更新。</p>
+              </div>
+            </div>
+            <div class="manual-step">
+              <div class="ms-num">02</div>
+              <div>
+                <h4>替换占位图片与图表数据</h4>
+                <p>将实景图或效果图放入 <code>public/images/</code>（如 <code>cover.jpg</code>），在 <code>src/slides/slidesData.js</code> 里把 <code>renderPhotoPlaceholder(...)</code> 改为 <code>&lt;img src="./images/cover.jpg" alt="说明" /&gt;</code>。第 5、8、11、14 页的动态 SVG 图表只需改对应数组数值即可自动重绘。</p>
+              </div>
+            </div>
+            <div class="manual-step">
+              <div class="ms-num">03</div>
+              <div>
+                <h4>一键打包「零服务器双击直开」离线包</h4>
+                <p>在项目根目录运行 <code>npm install</code> 与 <code>npm run build</code>，生成的 <code>dist/</code> 文件夹已编译为兼容 <code>file://</code> 的单文件离线格式——拷到 Windows / Mac 答辩电脑上<strong>直接双击 <code>dist/index.html</code></strong> 即可全特效演示，无需联网或装环境！</p>
+              </div>
+            </div>
+          </div>
+          <div class="manual-tip">
+            <strong>📘 完整二次开发文档：</strong>更多进阶定制（增删页码、自定义 3D 站位与动作、常见问题排查）请查阅仓库根目录的 <code>GUIDE.md</code>。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- 19-Slide Overview Modal -->
   <div id="overview-modal" class="overview-modal" hidden>
@@ -132,7 +263,7 @@
 
   <!-- Interactive Hint & Stage Mode Toast -->
   <div id="hint-toast" class="hint-toast">
-    <span>← → / 空格 翻页 · T 切换全员多种动态Pose · M 动作/材质秀 · 点击任意 3D 角色互动 · F 全屏</span>
+    <span>← → / 空格 翻页 · T 切换全员多种动态Pose · M 动作/材质秀 · H 打开操作手册 · F 全屏</span>
   </div>
 
   <script type="module" src="/src/main.js"></script>
